@@ -1,0 +1,96 @@
+seed: 42
+gdrive_data_dir: ${GDRIVE_ROOT}/data
+raw_dir: ${GDRIVE_ROOT}/data/raw
+processed_dir: ${GDRIVE_ROOT}/data/processed
+rag_corpus_dir: ${GDRIVE_ROOT}/data/rag_corpus
+
+sources:
+  - name: openr1_math_220k
+    hf_dataset: open-r1/OpenR1-Math-220k
+    subset: default
+    split: train
+    stage: stage1
+    max_samples: 25000
+    weight: 1.0
+  - name: numina_math_cot
+    hf_dataset: project-numina/NuminaMath-CoT
+    split: train
+    stage: stage1
+    max_samples: 15000
+    weight: 1.0
+  - name: openr1_math_hard_stage2
+    hf_dataset: open-r1/OpenR1-Math-220k
+    subset: default
+    split: train
+    stage: stage2
+    skip_samples: 25000
+    max_samples: 6000
+    weight: 1.0
+  - name: limo_hard_cot
+    hf_dataset: GAIR/LIMO
+    split: train
+    stage: stage2
+    max_samples: 1000
+    weight: 1.5
+  - name: tulu3_sft_replay
+    hf_dataset: allenai/tulu-3-sft-mixture
+    split: train
+    stage: replay
+    max_samples: 5000
+    weight: 1.0
+  - name: dapo_math_grpo
+    hf_dataset: BytedTsinghua-SIA/DAPO-Math-17k
+    split: train
+    stage: grpo
+    max_samples: 10000
+    weight: 1.0
+  - name: math_theorems_corpus
+    hf_dataset: open-web-math/open-web-math
+    split: train
+    stage: rag_corpus
+    max_samples: 15000
+    weight: 1.0
+
+dedup:
+  minhash_num_perm: 128
+  jaccard_threshold: 0.85
+  ngram_size: 5
+  decontamination_ngram_size: 13
+  decontamination_embedding_threshold: 0.90
+  eval_contamination_benchmarks:
+    - gsm8k
+    - math500
+    - aime24
+
+filtering:
+  min_question_chars: 20
+  max_question_chars: 4096
+  min_solution_chars: 32
+  max_solution_chars: 16384
+  min_think_chars: 20
+  repetition_ngram_size: 8
+  repetition_max_repeats: 4
+  repetition_max_ratio: 0.35
+  require_sympy_verifiable: true
+  drop_unboxed_answers: true
+
+rag_distillation:
+  enabled: true
+  num_examples: 2500
+  distractor_ratio: 0.4
+  max_context_docs: 5
+  max_concurrency: 3
+  rpm_limit: 15
+  temperature: 0.2
+  output_file: ${GDRIVE_ROOT}/data/processed/stage2_rag_distilled.jsonl
+
+splits:
+  val_ratio: 0.05
+  stratify_by_source: true
+  stage1_target_samples: 15000
+  stage2_target_samples: 3000
+  replay_ratio: 0.15
+  output_formats:
+    - jsonl
+    - parquet
+  report_file: ${GDRIVE_ROOT}/data/processed/data_pipeline_report.json

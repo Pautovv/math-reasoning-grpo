@@ -1,0 +1,37 @@
+corpus_path: ${GDRIVE_ROOT}/data/rag_corpus/theorems.jsonl
+index_dir: ${GDRIVE_ROOT}/rag_index
+max_context_chars: 4000
+
+chunking:
+  chunk_size_chars: 900
+  chunk_overlap_chars: 150
+  preserve_latex_blocks: true
+
+dense:
+  model_name: BAAI/bge-m3
+  device: cuda
+  batch_size: 64
+  normalize_embeddings: true
+  faiss_index_type: FlatIP
+  top_k: 30
+
+sparse:
+  tokenizer: math_aware
+  k1: 1.5
+  b: 0.75
+  top_k: 30
+
+fusion:
+  method: rrf
+  rrf_k: 60
+  dense_weight: 0.6
+  sparse_weight: 0.4
+  candidate_k: 15
+
+reranker:
+  enabled: true
+  model_name: BAAI/bge-reranker-v2-m3
+  device: cuda
+  batch_size: 16
+  top_k: 3
+  min_score: null

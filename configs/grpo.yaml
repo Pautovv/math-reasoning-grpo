@@ -1,0 +1,84 @@
+model_name: Qwen/Qwen2.5-7B
+init_adapter_path: ${GDRIVE_ROOT}/checkpoints/sft_stage2/final
+load_in_4bit: true
+bf16: true
+fp16: false
+attn_implementation: sdpa
+
+lora:
+  r: 32
+  alpha: 64
+  dropout: 0.0
+  bias: none
+  use_rslora: false
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+vllm:
+  enabled: true
+  gpu_memory_utilization: 0.45
+  max_lora_rank: 32
+  dtype: bfloat16
+  attention_backend: ""
+  use_v1: false
+
+prompt_filter:
+  num_samples: 8
+  min_pass_rate: 0.2
+  max_pass_rate: 0.8
+  temperature: 0.8
+  top_p: 0.95
+  max_tokens: 2048
+  output_path: ${GDRIVE_ROOT}/data/processed/grpo_filtered_train.jsonl
+
+dataset_path: ${GDRIVE_ROOT}/data/processed/grpo_filtered_train.jsonl
+val_dataset_path: ${GDRIVE_ROOT}/data/processed/grpo_val.jsonl
+output_dir: ${GDRIVE_ROOT}/checkpoints/grpo
+
+rewards:
+  accuracy: 1.0
+  format_strict: 0.2
+  format_soft: 0.1
+  rag_grounding: 0.2
+  length_penalty: 0.3
+  soft_token_limit: 1536
+  hard_token_limit: 2048
+
+training:
+  num_train_epochs: 1.0
+  max_steps: 350
+  num_generations: 4
+  max_prompt_length: 1024
+  max_completion_length: 2048
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 8
+  learning_rate: 5.0e-6
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.05
+  weight_decay: 0.01
+  max_grad_norm: 0.5
+  beta: 0.02
+  loss_type: grpo
+  scale_rewards: true
+  temperature: 0.8
+  top_p: 0.95
+  optim: adamw_8bit
+  logging_steps: 5
+  save_steps: 50
+  save_total_limit: 5
+  seed: 42
+
+wandb:
+  enabled: true
+  project: math-reasoning-grpo
+  run_name: qwen25-7b-grpo-math
+  tags:
+    - grpo
+    - rl
+    - l4

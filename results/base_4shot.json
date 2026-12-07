@@ -1,0 +1,17 @@
+{
+  "run_name": "base_4shot",
+  "mode": "base_4shot",
+  "model_name": "Qwen/Qwen2.5-7B",
+  "adapter_path": null,
+  "timestamp_utc": "2026-12-07T17:37:24.866854+00:00",
+  "metrics": {
+    "math500_pass1": 0.114,
+    "gsm8k_pass1": 0.0644,
+    "ifeval_strict": 0.1996
+  },
+  "counts": {
+    "math500": 500,
+    "gsm8k": 1319,
+    "ifeval": 541
+  }
+}

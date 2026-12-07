@@ -1,0 +1,17 @@
+{
+  "run_name": "grpo",
+  "mode": "reasoning",
+  "model_name": "Qwen/Qwen2.5-7B",
+  "adapter_path": "/content/drive/MyDrive/math-reasoning-grpo/checkpoints/grpo/final",
+  "timestamp_utc": "2026-12-07T17:54:26.611780+00:00",
+  "metrics": {
+    "math500_pass1": 0.628,
+    "gsm8k_pass1": 0.8779,
+    "ifeval_strict": 0.22
+  },
+  "counts": {
+    "math500": 500,
+    "gsm8k": 1319,
+    "ifeval": 541
+  }
+}

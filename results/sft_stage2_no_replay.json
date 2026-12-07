@@ -1,0 +1,17 @@
+{
+  "run_name": "sft_stage2_no_replay",
+  "mode": "reasoning",
+  "model_name": "Qwen/Qwen2.5-7B",
+  "adapter_path": "/content/drive/MyDrive/math-reasoning-grpo/checkpoints/sft_stage2_no_replay/final",
+  "timestamp_utc": "2026-12-07T17:43:53.935343+00:00",
+  "metrics": {
+    "math500_pass1": 0.61,
+    "gsm8k_pass1": 0.8848,
+    "ifeval_strict": 0.1867
+  },
+  "counts": {
+    "math500": 500,
+    "gsm8k": 1319,
+    "ifeval": 541
+  }
+}

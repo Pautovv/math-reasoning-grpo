@@ -1,0 +1,9 @@
+{
+  "num_samples": 50,
+  "metrics": {
+    "context_recall": 0.0,
+    "faithfulness": 0.0943
+  },
+  "judge_model": "gemini-3.5-flash-lite",
+  "used_fallback": false
+}

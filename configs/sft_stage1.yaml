@@ -1,0 +1,57 @@
+stage: stage1
+model_name: Qwen/Qwen2.5-7B
+init_adapter_path: null
+load_in_4bit: true
+bf16: true
+fp16: false
+attn_implementation: sdpa
+max_seq_length: 4096
+packing: false
+completion_only_loss: true
+
+lora:
+  r: 32
+  alpha: 64
+  dropout: 0.0
+  bias: none
+  use_rslora: false
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+dataset_path: ${GDRIVE_ROOT}/data/processed/sft_stage1_train.jsonl
+val_dataset_path: ${GDRIVE_ROOT}/data/processed/sft_stage1_val.jsonl
+output_dir: ${GDRIVE_ROOT}/checkpoints/sft_stage1
+
+training:
+  num_train_epochs: 1.0
+  max_steps: -1
+  per_device_train_batch_size: 2
+  per_device_eval_batch_size: 2
+  gradient_accumulation_steps: 8
+  learning_rate: 2.0e-4
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.05
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  optim: adamw_8bit
+  gradient_checkpointing: unsloth
+  logging_steps: 10
+  eval_steps: 200
+  save_steps: 200
+  save_total_limit: 3
+  seed: 42
+
+wandb:
+  enabled: true
+  project: math-reasoning-grpo
+  run_name: qwen25-7b-sft-stage1
+  tags:
+    - sft
+    - stage1
+    - l4
