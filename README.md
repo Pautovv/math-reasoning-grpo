@@ -2,6 +2,7 @@
 
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Base Model](https://img.shields.io/badge/Base%20Model-Qwen2.5--7B-6366F1)](https://huggingface.co/Qwen/Qwen2.5-7B)
+[![Hugging Face Weights](https://img.shields.io/badge/🤗%20Hugging%20Face-GRPO%20LoRA%20Adapter-FFD21E)](https://huggingface.co/ptvnck/qwen2.5-7b-math-grpo-lora)
 [![RLVR](https://img.shields.io/badge/Post--Training-SFT%20%2B%20GRPO%20%2B%20Hybrid%20RAG-0D9488)](#pipeline-architecture)
 [![W&B](https://img.shields.io/badge/Tracked%20with-Weights%20%26%20Biases-FFBE00?logo=weightsandbiases&logoColor=black)](https://wandb.ai/ch3romanii-ch3romanii/math-reasoning-grpo)
 [![Code Quality](https://img.shields.io/badge/Lint%20%26%20Tests-Ruff%20%2B%20Pytest-16A34A)](#local-development--reproducibility)
@@ -9,6 +10,8 @@
 ## Executive Summary
 
 This project post-trains **`Qwen/Qwen2.5-7B` (Base)** into a verifiable mathematical reasoning model (`<think>...</think>` + `\boxed{...}`) using a complete end-to-end pipeline: **Data Engineering & Decontamination → Local vLLM Reasoning Distillation → Multi-Stage QLoRA SFT (with 15% Replay Buffer Ablation) → Pass-Rate Filtered GRPO → Hybrid LaTeX RAG → Unified vLLM & RAGAS Evaluation**.
+
+The final GRPO LoRA adapter weights (`r=32, α=64`) are published on Hugging Face Hub: **[`ptvnck/qwen2.5-7b-math-grpo-lora`](https://huggingface.co/ptvnck/qwen2.5-7b-math-grpo-lora)**.
 
 Across full held-out benchmarks (`MATH-500` n=500, `GSM8K` n=1,319, `IFEval Strict` n=541), 350 steps of GRPO on top of Multi-Stage SFT deliver:
 - **MATH-500 (Pass@1)**: `11.4%` → **`62.8%`** (**`+51.4 pp`**)
@@ -165,6 +168,10 @@ Attaching Hybrid RAG (`BGE-M3` + `Math BM25` + `RRF` + `BGE-Reranker-v2-m3`) at 
 ---
 
 ## Local Development & Reproducibility
+
+### Pretrained GRPO LoRA Weights
+
+The final GRPO LoRA adapter (`checkpoints/grpo/final`) is available on Hugging Face Hub at [`ptvnck/qwen2.5-7b-math-grpo-lora`](https://huggingface.co/ptvnck/qwen2.5-7b-math-grpo-lora) and can be loaded directly with `transformers` + `peft` on top of `Qwen/Qwen2.5-7B` (see the Model Card for a minimal inference snippet).
 
 ### Local macOS Setup (CPU-Only Testing & Plotting)
 
